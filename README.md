@@ -119,6 +119,31 @@ Although the core tool has been tested in Maya 2026, the packaged installer has 
 
 Always test the tool in a disposable scene before using it in production.
 
+## Acknowledgements
+
+MayaSkin's smoothing functionality builds upon concepts and techniques explored in earlier skin weight smoothing tools:
+
+- **Tom Ferstl** – tf_smoothSkinWeight
+- **Ingo Clemens (Brave Rabbit)** – brSmoothWeights
+
+MayaSkin extends these approaches through:
+
+- Maya Python API 2.0 implementation
+- Custom stroke-based Undo/Redo support
+- Vertex adjacency and skin weight caching
+- Performance optimizations
+- Locked influence preservation
+- Normalization mode handling
+- Integration into a custom skinning workflow
+
+### Original Projects
+
+- [tf_smoothSkinWeight by Tom Ferstl](https://www.highend3d.com/maya/script/tf_smoothskinweight-for-maya)
+- [brSmoothWeights by Ingo Clemens](https://github.com/IngoClemens/brSmoothWeights)
+
+Special thanks to both developers for their contributions to the Maya community and for sharing their work.
+
+
 ## Author
 
 **Zoltan Vass**  
