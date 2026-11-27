@@ -1,40 +1,129 @@
-# Maya-SkinWeights-Tool
-Paint Skin Weights Workflow Tool for Autodesk Maya
-MayaSkin Test10b - Maya 2026 - Drag & Drop Installer
-====================================================
+# MayaSkin – Skin Weights Workflow Tool
 
-INSTALL
-1. Extract the entire ZIP to a folder. Keep ALL .py files together.
-2. Open Maya 2026 and drag MayaSkin_Installer.py from Explorer into the Maya viewport.
-   Alternatively, Script Editor > Python:
+### An XSI-inspired skinning workflow for Autodesk Maya
 
-   import runpy
-   runpy.run_path(r"C:\path\to\extracted\MayaSkin_Installer.py", run_name="__main__")
+**Version:** 1.0 (Test10b)  
+**Compatibility:** Autodesk Maya 2026  
+**Project status:** Active development
 
-3. The installer copies five Python files to:
-   cmds.internalVar(userScriptDir=True) / MayaSkinTool
-   (usually Documents/maya/2026/scripts/MayaSkinTool).
-4. A 'MayaSkin' shelf tab and button are created. Select a skinned mesh
-   transform or shape BEFORE clicking the button.
-5. If Maya asks to allow/load the Weight Editor or Smooth command plug-in,
-   review and accept the normal Maya security prompt.
+## Overview
 
-The Test10b main Python script and three companion modules are included
-UNCHANGED. No original tool algorithms or skin weights are modified.
-The separate launcher and installer only handle startup and file placement.
+MayaSkin is a custom skinning toolkit designed to improve the skin weight painting and editing workflow in Autodesk Maya.
 
-IMPORTANT
-- MayaSkin main script requires a skinned mesh selected on startup.
-- Shelf command is Python and launches the ORIGINAL main script via runpy.
-- If the old MayaSkin UI is already running, close it before relaunching.
-- Existing files with the same names prompt before overwrite; unrelated
-  files in the MayaSkinTool folder are left untouched.
-- Existing shelf buttons are preserved except ones installed by this
-  installer with the same identifying annotation.
-- If the shelf is not persisted after restarting Maya, save shelves in Maya.
-- No Maya runtime test was possible here. First test in a disposable scene.
+Inspired by the skinning workflow of Softimage XSI, the tool focuses on intuitive weight visualization, efficient influence selection, and practical weight editing.
 
-UNINSTALL
-Delete the MayaSkin shelf button or shelf tab (if no other buttons),
-and remove the MayaSkinTool folder from the Maya user scripts directory
-ONLY if you have no other files there you want to keep.
+The goal is to improve the artist's workflow while working with Maya's native skinning system.
+
+## Key Features
+
+- Custom color-coded skin weight visualization
+- Automatic viewport color updates
+- Toggle between native grayscale and MayaSkin color visualization
+- Selected influence coverage visualization
+- Viewport-based influence selection
+- Synchronized influence selection and visualization
+- Integrated Weight Editor
+- Component-level weight smoothing
+- Native Undo/Redo support
+- Drag-and-drop installer
+
+## Video Demonstration
+
+[![MayaSkin Video Demonstration](https://img.youtube.com/vi/Diu9LWRWZtk/0.jpg)](https://youtu.be/Diu9LWRWZtk)
+
+[Watch the demonstration on YouTube](https://youtu.be/Diu9LWRWZtk)
+
+## Download
+
+[Download MayaSkin v1.0 (ZIP)](https://github.com/betonlufi/Maya-SkinWeights-Tool/raw/refs/heads/main/MayaSkin_Test10b_Installer.zip)
+
+[View Releases](https://github.com/betonlufi/Maya-SkinWeights-Tool/releases)
+
+## Compatibility
+
+- Autodesk Maya 2026
+- Python 3
+- Windows installation workflow
+
+The core tool has been tested in Maya 2026. Compatibility with other Maya versions and operating systems has not yet been verified.
+
+## Installation
+
+1. Download and extract the entire ZIP archive to a folder.
+2. Keep all included Python files together.
+3. Open Autodesk Maya 2026.
+4. Drag `MayaSkin_Installer.py` from Windows Explorer into the Maya viewport.
+5. A MayaSkin shelf tab and launcher button will be created.
+
+Alternatively, run the following code in Maya's Python Script Editor:
+
+```python
+import runpy
+
+runpy.run_path(
+    r"C:\path\to\extracted\MayaSkin_Installer.py",
+    run_name="__main__"
+)
+```
+
+Replace the example path with the actual location of the installer.
+
+The installer copies five Python files into the `MayaSkinTool` folder inside Maya's user scripts directory.
+
+The default location is typically:
+
+```text
+Documents/maya/2026/scripts/MayaSkinTool
+```
+
+If Maya displays a security prompt when loading the Weight Editor or Smooth command plug-in, review the prompt before allowing it.
+
+## Getting Started
+
+1. Open a scene containing a skinned mesh.
+2. Select the skinned mesh transform or shape.
+3. Click the MayaSkin shelf button.
+4. Use the available visualization and weight editing tools.
+
+For a practical overview of the workflow, see the video demonstration above.
+
+## Technical Notes
+
+- A skinned mesh must be selected before launching MayaSkin.
+- The shelf command uses Python and launches the original main script via `runpy`.
+- Close any existing MayaSkin UI before relaunching the tool.
+- Existing files with matching names require confirmation before being overwritten.
+- Unrelated files in the MayaSkinTool folder are preserved.
+- Existing shelf buttons are preserved, except for buttons created by this installer with the same identifying annotation.
+- If the shelf does not persist after restarting Maya, save the shelves manually.
+
+The Test10b main script and its three companion modules are included unchanged. The separate launcher and installer only handle startup and file placement. They do not modify the original tool algorithms or skin weights.
+
+## Uninstallation
+
+1. Remove the MayaSkin shelf button.
+2. Optionally, remove the MayaSkin shelf tab if it contains no other buttons.
+3. Remove the `MayaSkinTool` folder from Maya's user scripts directory only if it contains no other files you wish to keep.
+
+## Development Status
+
+MayaSkin is an ongoing personal development project.
+
+Future development focuses on improving the skinning workflow, influence management, weight editing, and artist-friendly automation.
+
+Feedback, suggestions, and bug reports are welcome.
+
+## Important
+
+Although the core tool has been tested in Maya 2026, the packaged installer has not been independently runtime-tested.
+
+Always test the tool in a disposable scene before using it in production.
+
+## Author
+
+**Zoltan Vass**  
+Character TD | Technical Artist | Maya Tools Developer
+
+- [GitHub Profile](https://github.com/betonlufi)
+- [LinkedIn](https://www.linkedin.com/in/zoli-vass-aaa9913a/)
+- [Professional Showreel](https://youtu.be/Hp-Coxo68zo)
